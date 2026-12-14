@@ -1,10 +1,10 @@
-
+﻿
 // Small wrapper around fetch() that adds the JWT
 // and turns API errors into exceptions.
 
 const TOKEN_KEY = 'ayushcart.token';
 const BASE_URL =
-  import.meta.env.VITE_API_URL ?? 'http://localhost:8081/api';
+  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8081/api' : 'https://ayushcart-api.onrender.com/api');
 
 let unauthorizedHandler = null;
 
@@ -22,7 +22,7 @@ export function setToken(token) {
 
 /**
  * Called when a request with a token gets 401
- * (token expired) — AuthContext logs the user out.
+ * (token expired) â€” AuthContext logs the user out.
  */
 export function setUnauthorizedHandler(handler) {
   unauthorizedHandler = handler;
@@ -59,7 +59,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   } catch {
     throw new ApiError(0, {
       message:
-        'Cannot reach the server. Check that the backend is running on port 8081.',
+        'Cannot connect to AyushCart server. Please try again.',
     });
   }
 
@@ -79,3 +79,4 @@ export async function api(path, { method = 'GET', body } = {}) {
 
   return data;
 }
+
