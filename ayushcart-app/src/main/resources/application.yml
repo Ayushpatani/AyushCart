@@ -26,8 +26,9 @@ app:
     secret: ${JWT_SECRET:QXl1c2hDYXJ0LWRldi1zZWNyZXQta2V5LWNoYW5nZS1tZS1pbi1wcm9kdWN0aW9uLTEyMzQ1Ng==}
     expiration-ms: 86400000   # 24 hours
   cors:
-    allowed-origins: http://localhost:5173
+    allowed-origins: http://localhost:5173,https://ayushcart-web.onrender.com
   seed:
     enabled: true
     admin-email: admin@ayushcart.com
     admin-password: Admin@123
+
